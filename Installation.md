@@ -5,7 +5,7 @@ Installing rhox is pretty easy if you have the right tools available.
 
 The easiest way to install rhox is via npm, the package manager included in node.js. If you don't have node.js already, then you should consider installing it. If you ever want to use some external js-libraries, then you will need npm anyway. Wether you choose LTS or Current does not matter here.
 
-Get it here: https://nodejs.org/en/download/
+Get it [here](https://nodejs.org/en/download/).
 
 If you don't want or can't intall npm then the following docs also always give you a zip link.
 Then just download said file and unpack it in ${RHOX_HOME}/node_modules
@@ -35,37 +35,26 @@ Quick route:
 npm install https://github.com/eric6iese/jvm-npm/releases/download/0.1.0/jvm-npm.tar.gz
 set NODE_GLOBAL=${RHOX_HOME}/node_modules/jvm-npm/jvm-npm.js
 ```
+This will install the most popular module manager for jvm-javascripting in a custom made build which allows for better debugging and stacktraces when using nashorn. NODE_GLOBAL is an env-variable which you should refer in all scripts. Its needed because without require(), no bootstrapping and module-finding is possible in your scripts. You will find details and alternatives [here](/eric6iese/rhox/wiki/Bootstrapping).
 
-This will install the most popular module manager for jvm-javascripting in a custom made build which allows for better debugging and stacktraces when using nashorn. NODE_GLOBAL is an env-variable which you should refer in all scripts. Its needed because without require, no bootstrapping and module-finding is possible in your scripts. You will find details and alternatives here: 
-
-
-ZIP-Link: https://github.com/eric6iese/jvm-npm/releases/download/0.1.0/jvm-npm.zip
+[jvm-npm.zip](https://github.com/eric6iese/jvm-npm/releases/download/0.1.0/jvm-npm.zip)
 
 ## Install the rhox modules
 
-We will just install all of them for now, but of course it's your choice:
+We will install all of them for now, but of course it's your choice:
 ```
 npm install https://github.com/eric6iese/rhox/releases/download/0.1/rhox-classpath.tar.gz
 npm install https://github.com/eric6iese/rhox/releases/download/0.1/rhox-maven.tar.gz
 npm install https://github.com/eric6iese/rhox/releases/download/0.1/rhox-native.tar.gz
 ```
+This will install each rhox-module in the parent directory [locally](https://docs.npmjs.com/getting-started/installing-npm-packages-locally) in a folder called node_modules.
 
-This will install each rhox-module in the parent directory in a folder called node_modules.
-See https://docs.npmjs.com/getting-started/installing-npm-packages-locally
+Alternatively, you can install rhox [globally](https://docs.npmjs.com/getting-started/installing-npm-packages-globally) if you do not want to use a common parent folder. But if you organize of your scripts in the scripts-dir (or subfolders of it), then this is not necessary.
 
-Alternatively, you can install also rhox globally if you do not want to use a common parent folder.
-See https://docs.npmjs.com/getting-started/installing-npm-packages-globally
-But if you organize of your scripts in the scripts-dir (or subfolders of it), then this is not sensible or even necessary. The rhox-libraries aren't that big anyway.
-
-
-ZIP-Links:
-https://github.com/eric6iese/rhox/releases/download/0.1/rhox-classpath.zip
-https://github.com/eric6iese/rhox/releases/download/0.1/rhox-maven.zip
-https://github.com/eric6iese/rhox/releases/download/0.1/rhox-native.zip
-
+[rhox-classpath.zip](https://github.com/eric6iese/rhox/releases/download/0.1/rhox-classpath.zip), [rhox-maven.zip](https://github.com/eric6iese/rhox/releases/download/0.1/rhox-maven.zip), [rhox-native.zip](https://github.com/eric6iese/rhox/releases/download/0.1/rhox-native.zip)
 
 ## Linking jjs
-Obviously, you will need a java runtime in order to do nashorn scripting. Within jre/bin there's an executable called jjs. This is both a REPL and the runner of your nashorn scripts. See https://docs.oracle.com/javase/8/docs/technotes/guides/scripting/nashorn/shell.html
+Obviously, you will need a java runtime in order to do nashorn scripting. Within jre/bin there's an executable called jjs. This is both a REPL and the runner of your nashorn scripts, see [here](https://docs.oracle.com/javase/8/docs/technotes/guides/scripting/nashorn/shell.html)
 
 If you are using Linux then no further preparation is necessary as long as you integrate the she-bang in all of your scripts (explained above).
 
