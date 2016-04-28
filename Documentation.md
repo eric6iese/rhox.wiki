@@ -45,8 +45,7 @@ var classpath = require("rhox-classpath");
 // Resolves (and potentially downloads) guava, commons-lang and slf4j via maven, including all transitive artifacts like slf4j-api
 maven.include('com.google.guava:guava:19.0',
         'org.apache.commons:commons-lang3:3.4',
-        {group: 'org.slf4j', name: 'slf4j-simple', version: '1.7.21''}
-);
+        {group: 'org.slf4j', name: 'slf4j-simple', version: '1.7.21'});
 
 // Of course you can call include with just one dependency. In this case, the duplicate guava library will not be added again
 maven.include('com.google.guava:guava:19.0');
@@ -69,7 +68,7 @@ Note that rhox-maven does not expose the aether libraries to your classpath, it 
 
 ## rhox-native
 ```javascript
-var native = require('rhox-native);
+var native = require('rhox-native');
 // Builds up a connection to a registered com object in msoffice
 var word = new native.ComObject('Word.Application');
 
