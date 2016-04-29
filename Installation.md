@@ -33,7 +33,7 @@ Quick route:
 
 ```
 npm install https://github.com/eric6iese/jvm-npm/releases/download/0.1.0/jvm-npm.tar.gz
-set NODE_GLOBAL=${RHOX_HOME}/node_modules/jvm-npm/jvm-npm.js
+set NASHORN_GLOBALS=${RHOX_HOME}/node_modules/jvm-npm/jvm-npm.js
 ```
 This will install the most popular module manager for jvm-javascripting in a custom made build which allows for better debugging and stacktraces when using nashorn. NODE_GLOBAL is an env-variable which you should refer in all scripts. Its needed because without require(), no bootstrapping and module-finding is possible in your scripts. You will find details and alternatives [here](/eric6iese/rhox/wiki/Bootstrapping).
 
