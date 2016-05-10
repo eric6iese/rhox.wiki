@@ -32,26 +32,26 @@ The 'scripts' dir is where your scripts will reside. If can also name it src, js
 Quick route:
 
 ```
-npm install https://github.com/eric6iese/jvm-npm/releases/download/0.1.0/jvm-npm.tar.gz
+npm install https://github.com/eric6iese/jvm-npm/releases/download/0.2.0/jvm-npm.tar.gz
 set NODE_GLOBAL=${RHOX_HOME}/node_modules/jvm-npm/jvm-npm.js
 ```
 This will install the most popular module manager for jvm-javascripting in a custom made build which allows for better debugging and stacktraces when using nashorn. NODE_GLOBAL is an env-variable which you should refer in all scripts. Its needed because without require(), no bootstrapping and module-finding is possible in your scripts. You will find details and alternatives [here](/eric6iese/rhox/wiki/Bootstrapping).
 
-[jvm-npm.zip](https://github.com/eric6iese/jvm-npm/releases/download/0.1.0/jvm-npm.zip)
+[jvm-npm.zip](https://github.com/eric6iese/jvm-npm/releases/download/0.2.0/jvm-npm.zip)
 
 ## Install the rhox modules
 
 We will install all of them for now, but of course it's your choice:
 ```
-npm install https://github.com/eric6iese/rhox/releases/download/0.1.0/rhox-classpath.tar.gz
-npm install https://github.com/eric6iese/rhox/releases/download/0.1.0/rhox-maven.tar.gz
-npm install https://github.com/eric6iese/rhox/releases/download/0.1.0/rhox-native.tar.gz
+npm install https://github.com/eric6iese/rhox/releases/download/0.2.0/rhox-classpath.tar.gz
+npm install https://github.com/eric6iese/rhox/releases/download/0.2.0/rhox-maven.tar.gz
+npm install https://github.com/eric6iese/rhox/releases/download/0.2.0/rhox-native.tar.gz
 ```
 This will install each rhox-module in the parent directory [locally](https://docs.npmjs.com/getting-started/installing-npm-packages-locally) in a folder called node_modules.
 
 Alternatively, you can install rhox [globally](https://docs.npmjs.com/getting-started/installing-npm-packages-globally) if you do not want to use a common parent folder. But if you organize of your scripts in the scripts-dir (or subfolders of it), then this is not necessary.
 
-[rhox-classpath.zip](https://github.com/eric6iese/rhox/releases/download/0.1.0/rhox-classpath.zip), [rhox-maven.zip](https://github.com/eric6iese/rhox/releases/download/0.1.0/rhox-maven.zip), [rhox-native.zip](https://github.com/eric6iese/rhox/releases/download/0.1.0/rhox-native.zip)
+[rhox-classpath.zip](https://github.com/eric6iese/rhox/releases/download/0.2.0/rhox-classpath.zip), [rhox-maven.zip](https://github.com/eric6iese/rhox/releases/download/0.2.0/rhox-maven.zip), [rhox-native.zip](https://github.com/eric6iese/rhox/releases/download/0.2.0/rhox-native.zip)
 
 ## Linking jjs
 Obviously, you will need a java runtime in order to do nashorn scripting. Within jre/bin there's an executable called jjs. This is both a REPL and the runner of your nashorn scripts, see [here](https://docs.oracle.com/javase/8/docs/technotes/guides/scripting/nashorn/shell.html)

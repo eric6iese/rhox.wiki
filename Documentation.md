@@ -70,7 +70,7 @@ Note that rhox-maven does not expose the aether libraries to your classpath, it 
 ```javascript
 var native = require('rhox-native');
 // Builds up a connection to a registered com object in msoffice
-var word = new native.ComObject('Word.Application');
+var word = new native.win32.ComObject('Word.Application');
 
 // Com-Properties can be directly read and written
 word.Visible=true;
