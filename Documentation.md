@@ -1,13 +1,13 @@
 # Rhox Documentation
 
 ## About Rhox
-First of all: Rhox is intended to help you writing scripts, nothing else. It is useful for enterprise or application development in a simple way. That requires on-demand loading of classes and downloads of maven artifacts and a really simple (though inefficient) way to use native libraries.
+First of all: Rhox is intended to help you writing scripts, nothing else. It might be useful for enterprise or application development if that requires on-demand loading of classes and downloads of maven artifacts and a really simple (though inefficient) way to use native libraries.
 
 It takes many of its inspirations from groovy. rhox-classpath, for example, takes its inspiration from groovy's Rootloader, and rhox-maven is comparable to groovy-grape.
 
 Rhox's design goals are:
 * Do not write your own libraries - where applicable, rhox reuses other libraries and encourages you to do so. If there is a good library in java or javascript available, then use it.
-* Bridging - Rhox tries to fill gaps between libraries, nothing more. We will not create javascript-friendly facades around apis which are already good enough to use. For that reason, there will never ever be a rhox-shell-module, or a rhox-windows-automation-module. For the former, countless exec-libraries exist which can be loaded via rhox-maven, while the later is done by AutoIt, which can be loaded as a ComObject with rhox-native.
+* Bridging - Rhox tries to fill gaps between libraries, nothing more. There will be no javascript-friendly facades around apis which are already good enough to use. For that reason, there will never ever be a rhox-shell-module, or a rhox-windows-automation-module. For the former, countless java-exec-libraries exist which can be loaded via rhox-maven, while the later is done by AutoIt, which can be loaded as a ComObject with rhox-native.
 * Minimalistic API - if rhox really must provide an API, then expect it to be extremly small and focussed on the concrete problem. Rhox will interact only with core javascript-types like strings or simple inline-objects.
 
 # Rhox API Documetation
@@ -36,11 +36,11 @@ classpath.include('lib/**.jar'); // result is not defined
 
 ```
 
-rhox-classpath is the core module upon which all other rhox-libraries are build. It allows it to add files at runtime to the classpath (i.e. within a script). In practice, you might only use this add some of your custom-made libs to the classpath, or if you are on a system with no internet access. For all other usecase, rhox-maven should be prefered (see below).
+rhox-classpath is the core module upon which all other rhox-libraries are build. It allows you to add files at runtime to the classpath, i.e. within a script. In practice, you should only use this add some of your custom-made libs to the classpath, or if you are on a system with no internet access. For all other usecase, rhox-maven should be prefered (see below).
 
-## rhox-classpath
+## rhox-maven
 ```javascript
-var classpath = require("rhox-classpath");
+var classpath = require("rhox-maven");
 
 // Resolves (and potentially downloads) guava, commons-lang and slf4j via maven, including all transitive artifacts like slf4j-api
 maven.include('com.google.guava:guava:19.0',
@@ -60,9 +60,9 @@ logger.info("Hello: {}", ImmutableList.of(1, 2, 3);
 maven.include('com.google.guava:guava:18.0');
 ```
 
-rhox-maven is an 'upgrade' to rhox-classpath in that it directly resolves dependency identifiers from maven. If you know gradle then these should be immediatly familiar to you. In general you should prefer the string-syntax over the verbose one because its shorter, but of course that's entirely up to you. Supported attributes are group, name, [ext (extension)], [classifier] and version.
+rhox-maven is an 'upgrade' to rhox-classpath in that it directly resolves dependency identifiers from maven. If you know gradle then the syntax should be familiar to you. In general you should prefer the string-syntax over the verbose one because its shorter, but of course that's entirely up to you. Supported attributes are group, name, [ext (extension)], [classifier] and version.
 
-How does it work? Internally rhox-maven uses 'aether', the maven repository connector to resolve dependencies. Your local repository settings and network and proxy configuration are directly taken out of ~/.m2/settings.xml. So if you have already have a configured maven instance it will just work, otherwise (=> proxies!) refer to maven how to set it up. Like maven, dependencies are only downloaded if they are not in your local repository to avoid unnessary network connections.
+How does it work? Internally rhox-maven uses 'aether', the maven repository connector to resolve dependencies. Your local repository settings and network and proxy configuration are directly taken out of ~/.m2/settings.xml. So if you have already have a configured maven instance it will just work, otherwise (like, if you are behind a proxy!) refer to maven how to set it up. Like maven, dependencies are only downloaded if they are not in your local repository to avoid unnessary network connections.
 
 Note that rhox-maven does not expose the aether libraries to your classpath, it uses an internal classloader to avoid sideeffects if the internal libraries are ever changed. The same is true for all rhox-libraries which include additional jars, by the way.
 
@@ -82,7 +82,7 @@ range.Text='Hello from Javascript!';
 word.Quit();
 ```
 
-Rhox-Native internally wraps the java native interface (jna) and provides adapters which make it simple to call native functions from javascript. Currently, only ms-com is supported and not a direct access to DLLs or libs. These will might be implemented later.
+Rhox-Native internally wraps the java native interface (jna) and provides adapters which make it simple to call native functions from javascript. Currently, only ms-com is supported, and not a direct access to native functions of DLLs or libs. These will might be implemented later.
 
 The syntax above closely resembles VBA and 'upgrades' Nashorn to a microsoft automation language. For example you can use AutoItX to directly record keyboard typings and window-controls. It was, in fact, the primary driver behind the whole rhox project. Note, however, that the 'concise' syntax comes at the cost of error-tracing - it is not possible to debug com-objects, and of course, unlike with ms-languages there is no kind of autocompletion available.
 
