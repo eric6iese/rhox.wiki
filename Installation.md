@@ -46,12 +46,13 @@ We will install all of them for now, but of course it's your choice:
 npm install https://github.com/eric6iese/rhox/releases/download/0.2.0/rhox-classpath.tar.gz
 npm install https://github.com/eric6iese/rhox/releases/download/0.2.0/rhox-maven.tar.gz
 npm install https://github.com/eric6iese/rhox/releases/download/0.2.0/rhox-native.tar.gz
+npm install https://github.com/eric6iese/rhox/releases/download/0.2.0/rhox-shell.tar.gz
 ```
 This will install each rhox-module in the parent directory [locally](https://docs.npmjs.com/getting-started/installing-npm-packages-locally) in a folder called node_modules.
 
 Alternatively, you can install rhox [globally](https://docs.npmjs.com/getting-started/installing-npm-packages-globally) if you do not want to use a common parent folder. But if you organize of your scripts in the scripts-dir (or subfolders of it), then this is not necessary.
 
-[rhox-classpath.zip](https://github.com/eric6iese/rhox/releases/download/0.2.0/rhox-classpath.zip), [rhox-maven.zip](https://github.com/eric6iese/rhox/releases/download/0.2.0/rhox-maven.zip), [rhox-native.zip](https://github.com/eric6iese/rhox/releases/download/0.2.0/rhox-native.zip)
+[rhox-classpath.zip](https://github.com/eric6iese/rhox/releases/download/0.2.0/rhox-classpath.zip), [rhox-maven.zip](https://github.com/eric6iese/rhox/releases/download/0.2.0/rhox-maven.zip), [rhox-native.zip](https://github.com/eric6iese/rhox/releases/download/0.2.0/rhox-native.zip), [rhox-shell.zip](https://github.com/eric6iese/rhox/releases/download/0.2.0/rhox-shell.zip)
 
 ## Linking jjs
 Obviously, you will need a java runtime in order to do nashorn scripting. Within jre/bin there's an executable called jjs. This is both a REPL and the runner of your nashorn scripts, see [here](https://docs.oracle.com/javase/8/docs/technotes/guides/scripting/nashorn/shell.html)
@@ -88,6 +89,15 @@ var Document = word.Documents.Add();
 var range = Document.Range(0, 0);
 range.Text='Hello from Javascript!';
 word.Quit();
+
+// Using rhox-shell
+var exec = require('rhox-shell').exec;
+exec([new java.io.File(java.lang.System.getProperty('java.home'),'bin/jjs')], {in: [
+	'print("hello");',
+	'print("wow this really works. I called myself!");',
+	'print("bye!");',
+	'exit()'
+]});
 ```
 
 That's it!
